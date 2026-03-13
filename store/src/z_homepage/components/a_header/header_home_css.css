@@ -1,0 +1,319 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css");
+
+.Header_home {
+    width: 100%;
+    position: relative;
+}
+
+.Header_home .Row1, .Header_home .Row2 {
+    background-color: black;
+    color: white;
+}
+
+/* --- OVERLAY SEMI-TRANSPARENT SI MODAL CENTRAT --- */
+.Header_home .searchOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Fundal negru transparent in spatele modalului */
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Centreaza modalul in mijlocul ecranului */
+}
+
+.Header_home .searchModal {
+    width: 90%;
+    max-width: 650px; /* Latimea chenarului */
+    max-height: 80vh; /* Inaltime maxima 80% din ecran */
+    background-color: rgba(255, 255, 255, 0.95); /* Chenar alb usor transparent */
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    color: black;
+}
+
+.Header_home .searchTopBar {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid black;
+    padding-bottom: 10px;
+}
+
+.Header_home .searchInternalForm {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.Header_home .searchInternalForm input {
+    width: 100%;
+    border: none !important;
+    outline: none !important;
+    font-size: 1.2rem;
+    padding: 10px;
+    background: transparent;
+    color: black;
+}
+
+.Header_home .closeSearch {
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-left: 15px;
+    color: black;
+}
+
+.Header_home .searchResultsContainer {
+    overflow-y: auto; /* Permite scroll doar in interiorul modalului */
+    margin-top: 15px;
+    padding-right: 5px;
+}
+
+.Header_home .suggestionLink {
+    display: block;
+    color: #222;
+    text-decoration: none;
+    padding: 10px 5px;
+    font-size: 1rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.Header_home .searchProductsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.Header_home .searchProductCard {
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.Header_home .productSearchInfo {
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    color: black;
+}
+
+.Header_home .noResultsText {
+    color: #666;
+    padding: 20px 0;
+    text-align: center;
+}
+/* --- FINAL SEARCH MODAL --- */
+
+.Header_home .moreDiv {
+    top: 0;
+    background-color: #dedede;
+    width: 70%;
+    position: fixed;
+    z-index: 1;
+    padding: 0 5%;
+    color: black;
+    height: 100%;
+    overflow: scroll;
+}
+
+.Header_home .moreDiv .moreHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.Header_home .moreDiv .closeButton {
+    background-color: unset;
+    border: none;
+    float: right;
+    font-size: 130%;
+}
+
+.Header_home .moreDiv .moreFiltre {
+    display: flex;
+}
+
+.Header_home .moreDiv .moreFiltre p {
+    opacity: .5;
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.Header_home .moreDiv .moreFiltre .active {
+    opacity: 1;
+}
+
+.Header_home .Row1 {
+    background-color: rgb(0, 0, 0);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 10px 10px 10px;
+}
+
+.Header_home .Row1 p, .Header_home .Row2 p {
+    cursor: pointer;
+}
+
+.Header_home .Row2 {
+    background-color: rgb(0, 0, 0);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.Header_home .Row1 div {
+    display: flex;
+}
+
+.Header_home .Row1 div p {
+    margin: 0 10px;
+}
+
+.Header_home .Row1 .Stanga {
+    width: 25%;
+}
+
+.Header_home .Row1 .Stanga .Filtre .genFiltru {
+    opacity: .7;
+}
+
+.Header_home .Row1 .Stanga .Filtre .activeGenFiltru {
+    opacity: 1;
+}
+
+.Header_home .Row1 .Logo_header {
+    justify-content: center;
+    font-size: 1.5em;
+    font-family: Verdana;
+}
+
+.Header_home .Row1 .Dreapta {
+    width: 25%;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.Header_home .Row1 .Dreapta * {
+    color: unset;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.Header_home .Row1 .Stanga .Meniu {
+    display: none;
+}
+
+.Header_home .Row2 div {
+    display: flex;
+}
+
+.Header_home .Row2 .Categorii {
+    align-items: center;
+}
+
+.Header_home .Row2 .Categorii .ctgrHeader {
+    margin: 0 10px;
+    cursor: pointer;
+    color: unset;
+    text-decoration: none;
+    text-transform: capitalize;
+}
+
+.Header_home .Row2 .Search {
+    margin: 0;
+    width: 20%;
+    align-items: center;
+}
+
+.Header_home .Row2 .Search .searchBar {
+    margin-right: 0;
+    width: 100%;
+    border: solid 2px white;
+    border-radius: 50px;
+    padding-left: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+}
+
+.Header_home .Row2 .Search .imagineSearch {
+    width: auto;
+    height: auto;
+    margin: 0 5px;
+}
+
+@media (max-width:900px) {
+    .Header_home .Row1 .Stanga .Filtre {
+        display: none;
+    }
+    .Header_home .Row1 .Stanga .Meniu {
+        display: flex;
+        align-items: center;
+    }
+    .Header_home .Row1 .Stanga .Meniu p {
+        margin: 0 5px;
+    }
+    .Header_home .Row1 .Stanga .Meniu .ImagineMeniu {
+        transform: scale(1.3);
+    }
+    .Header_home .Row2 .Categorii {
+        display: none;
+    }
+    .Header_home .Row1 .Stanga {
+        width: auto;
+    }
+    .Header_home .Row1 .Dreapta {
+        width: auto;
+        justify-content: initial;
+    }
+    .Header_home .Row2 .Search {
+        width: 100%;
+    }
+    .Header_home .Logo_header {
+        margin-right: auto;
+        margin-left: auto;
+    }
+}
+
+@media (max-width:600px) {
+    .Header_home .Logo_header {
+        margin-left: 10px;
+    }
+    .Header_home .Row1 .Stanga .Meniu .meniu {
+        display: none;
+    }
+    .Header_home p {
+        font-size: 80%;
+    }
+}
+
+@media (max-width:500px) {
+    .Header_home p {
+        font-size: 80%;
+    }
+    .Header_home .moreDiv {
+        width: 90%;
+    }
+}
+
+@media (max-width:400px) {
+    .Header_home .Logo_header {
+        margin-left: 5px;
+    }
+    .Header_home .Row1 .Dreapta * {
+        margin: 0 5px;
+    }
+    .Header_home .Row1 .Dreapta {
+        justify-self: flex-start;
+        flex-wrap: wrap;
+    }
+}

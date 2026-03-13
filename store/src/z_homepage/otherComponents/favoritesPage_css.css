@@ -1,0 +1,115 @@
+.favoritesPage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.favoritesPage h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #fff;
+}
+
+.favoritesPage .favoritesGrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 20px;
+}
+
+.favoritesPage .itemCard {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: 0.3s;
+    width: 250px;
+    position: relative;
+}
+
+.favoritesPage .itemCard:hover {
+    transform: scale(1.05);
+}
+
+.favoritesPage .itemCard .favoriteIcon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: 0.3s;
+    opacity: 1;
+    z-index: 10;
+}
+
+.favoritesPage .itemCard .favoriteIcon:hover {
+    color: #ff1c1c;
+}
+
+.favoritesPage .itemCard img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.favoritesPage .itemCard .productName {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.favoritesPage .itemCard .productPrice {
+    font-size: 1rem;
+    color: #6a11cb;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.favoritesPage .itemCard .colorOptions {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.favoritesPage .itemCard .colorOptions span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 0 3px;
+    display: inline-block;
+    border: 1px solid #ddd;
+}
+
+.favoritesPage .noFavorites {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 20px;
+    color: #f7f7f7;
+    text-align: center;
+}
+
+.favoritesPage .homeLink {
+    margin-top: 20px;
+    font-size: 1rem;
+    color: white;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.favoritesPage .homeLink:hover {
+    background: rgba(255, 255, 255, 0.4);
+}

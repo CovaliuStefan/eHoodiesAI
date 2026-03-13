@@ -1,0 +1,220 @@
+/* Clean, responsive admin form styling */
+
+:root{
+  --bg:#f3f6fb;
+  --card:#ffffff;
+  --accent:#2b7cff;
+  --muted:#6b7280;
+  --radius:12px;
+  --shadow: 0 8px 30px rgba(39,46,66,0.08);
+  --gap:16px;
+  --max-width:920px;
+  --pad:24px;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.admin-user-container{
+  min-height: calc(100vh - 0px);
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:48px 20px;
+  background: linear-gradient(180deg, rgba(243,246,251,1) 0%, rgba(249,251,255,1) 100%);
+}
+
+/* Card */
+.admin-form{
+  width:100%;
+  max-width:var(--max-width);
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:var(--pad);
+  box-sizing:border-box;
+  color:#111827;
+  border: 1px solid rgba(15,23,42,0.04);
+}
+
+/* Header */
+.admin-form > h2{
+  margin:0 0 8px 0;
+  font-size:20px;
+  font-weight:600;
+  color:#0f172a;
+}
+
+.admin-form .subtitle{
+  margin:0 0 20px 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* Form grid */
+.admin-form-inner{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:var(--gap);
+  align-items:start;
+}
+
+/* Full width controls */
+.admin-form-inner .full{
+  grid-column: 1 / -1;
+}
+
+/* Labels and inputs */
+.admin-form-inner label{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:13px;
+  color:#111827;
+}
+
+.admin-form-inner input[type="text"],
+.admin-form-inner input[type="number"],
+.admin-form-inner select,
+.admin-form-inner textarea{
+  background: #fbfdff;
+  border:1px solid rgba(15,23,42,0.08);
+  padding:10px 12px;
+  border-radius:8px;
+  font-size:14px;
+  color:#0f172a;
+  outline:none;
+  transition: box-shadow .15s, border-color .15s;
+}
+
+.admin-form-inner input:focus,
+.admin-form-inner select:focus,
+.admin-form-inner textarea:focus{
+  border-color: rgba(43,124,255,0.9);
+  box-shadow: 0 4px 20px rgba(43,124,255,0.08);
+}
+
+/* Fieldset for sizes */
+.admin-form-inner fieldset{
+  border:1px dashed rgba(15,23,42,0.06);
+  padding:12px;
+  border-radius:8px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.admin-form-inner fieldset legend{
+  font-size:13px;
+  color:var(--muted);
+  padding:0 6px;
+}
+
+/* Checkbox chips */
+.size-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#f8fafc;
+  border:1px solid rgba(15,23,42,0.04);
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.size-chip input{ transform:scale(1.05); }
+
+/* Keywords textarea sizing */
+.admin-form-inner textarea{
+  min-height:120px;
+  resize:vertical;
+  font-family:inherit;
+}
+
+/* Buttons row full width */
+.admin-form .form-actions{
+  margin-top:16px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+}
+
+/* Primary button */
+.btn-primary{
+  background: linear-gradient(180deg,var(--accent),#1765e6);
+  color:white;
+  border:none;
+  padding:10px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  box-shadow: 0 6px 18px rgba(43,124,255,0.12);
+}
+
+.btn-primary:hover{ transform:translateY(-1px); }
+
+/* Secondary / reset */
+.btn-ghost{
+  background:transparent;
+  border:1px solid rgba(15,23,42,0.06);
+  color:var(--muted);
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* Messages */
+.admin-unauthorized{
+  width:100%;
+  max-width:520px;
+  padding:24px;
+  border-radius:12px;
+  background:#fff7f6;
+  border:1px solid rgba(220,38,38,0.08);
+  color:#b91c1c;
+  text-align:center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.02);
+}
+
+.bulk-upload-section {
+    margin-top: 40px;
+    padding: 20px;
+    border: 2px dashed #FFA500; /* Portocaliul ales anterior */
+    border-radius: 10px;
+    text-align: center;
+    background-color: rgba(255, 165, 0, 0.05);
+}
+
+.bulk-upload-section h3 {
+    color: #FFA500;
+}
+
+.btn-bulk-upload {
+    background-color: #FFA500;
+    color: black;
+    border: none;
+    padding: 12px 24px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-bulk-upload:hover {
+    background-color: #e69500;
+    transform: scale(1.02);
+}
+
+.btn-bulk-upload:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width:820px){
+  .admin-form-inner{ grid-template-columns: 1fr; }
+  .admin-form{ padding:18px; }
+  .admin-user-container{ padding:28px 12px; }
+}
