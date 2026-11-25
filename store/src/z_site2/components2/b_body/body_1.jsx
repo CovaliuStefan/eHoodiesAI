@@ -7,6 +7,7 @@ import Size from "./filters/Size";
 import Color from "./filters/Color";
 import Brand from "./filters/Brand";
 import Pret from "./filters/Pret";
+import { getProp, addProp, removeProp, changeProp } from '../../../utils/query';
 
 function Body1(){
 
@@ -16,45 +17,6 @@ function Body1(){
     const [sortPicked,setSortPicked]=useState('rec')
     const [categoryIndex,setCategoryIndex]=useState(0)
 
-    function changeProp(q,s1,s2){
-        if(s1==="ctgr" && q.includes("sub_ctgr1"))
-        q = removeProp(q,"sub_ctgr1")
-        let idx1=q.indexOf(`${s1}`)
-        let idx2=q.indexOf('&',idx1)
-        if(idx2===-1)idx2=q.length
-        let one = q.substring(0,idx1+s1.length+1)
-        let two = q.substring(idx2,q.length)
-        let q2=one+s2+two
-        return q2
-    }
-    function addProp(q,s1,s2){
-        if(!q.includes(s1)){
-            // q.push(`&${s1}=${s2}`)
-            q=q+`&${s1}=${s2}`
-            return q;
-        }
-        else return changeProp(q,s1,s2)
-    }
-    function removeProp(q,s1){
-        if(q.includes(s1)){
-        let idx1=q.indexOf(`${s1}`)
-        let idx2=q.indexOf('&',idx1)
-        if(idx2===-1)idx2=q.length
-        let one = q.substring(0,idx1-1)
-        let two = q.substring(idx2,q.length)
-        let q2=one+two
-        return q2} else return q
-    }
-    function getProp(q,s1){
-        if(!q)return false;
-        let idx1=q.indexOf(`${s1}`)
-        if(idx1>=0){
-            let idx2=q.indexOf('&',idx1)
-            if(idx2===-1)idx2=q.length
-            let one = q.substring(idx1+1+s1.length,idx2)
-            return one;
-        }else return false;
-    }
     useEffect(()=>{window.scrollTo({ top: 0, behavior: 'smooth' });},[])
     useEffect(()=>{
         if(getProp(queries,"gen")==="man")
@@ -94,7 +56,7 @@ function Body1(){
                             <Link className={getProp(queries,"ctgr2")===item?`categorii2 active`:"categorii2"} to={!getProp(queries,"ctgr2")?`/2/products/${queries}&ctgr2=${item}`:getProp(queries,"ctgr2")===`${item}`?`/2/products/${removeProp(queries,"ctgr2")}`:`/2/products/${changeProp(queries,"ctgr2",`${item}`)}`}>{item}</Link>
                             </div>
                         )
-                    }):window.location.href.includes("products")?'404':''
+                    }):''
                 }
 
             </div>
@@ -109,11 +71,11 @@ function Body1(){
                 </div>
                 <div className="FilterButton" onClick={()=>setSortClicked(sortClicked?0:1)}>
                     <p className="fa fa-unsorted"></p>
-                    <p>Sorteaza</p>
+                    <p>Sort</p>
                     <div className="sortOptions" style={{display:`${sortClicked===1?"":"none"}`}}>
-                        <p onClick={()=>setSortPicked("rec")} className={sortPicked==="rec"?"sort_pickedActive":"sort_picked"}>Recomandate</p>
-                        <p onClick={()=>setSortPicked("cresc")} className={sortPicked==="cresc"?"sort_pickedActive":"sort_picked"}>Pret crescator</p>
-                        <p onClick={()=>setSortPicked("desc")} className={sortPicked==="desc"?"sort_pickedActive":"sort_picked"}>Pret descrescator</p>
+                        <p onClick={()=>setSortPicked("rec")} className={sortPicked==="rec"?"sort_pickedActive":"sort_picked"}>Recommended</p>
+                        <p onClick={()=>setSortPicked("cresc")} className={sortPicked==="cresc"?"sort_pickedActive":"sort_picked"}>Price: low to high</p>
+                        <p onClick={()=>setSortPicked("desc")} className={sortPicked==="desc"?"sort_pickedActive":"sort_picked"}>Price: high to low</p>
                     </div>
                 </div>
             </div>
@@ -128,11 +90,11 @@ function Body1(){
             {/* onMouseEnter={()=>setFilterClicked("size")} onMouseLeave={()=>setFilterClicked("")} */}
             {window.location.href.includes("products")&&<div className="More">
                 <div className="Size" >
-                    <p className={getProp(queries,"sizeCat")?`BigFilter activeCat`:'BigFilter'} onClick={filterClicked?filterClicked==="size"?()=>setFilterClicked(""):()=>setFilterClicked("size"):()=>setFilterClicked("size")}>Marime</p>
+                    <p className={getProp(queries,"sizeCat")?`BigFilter activeCat`:'BigFilter'} onClick={filterClicked?filterClicked==="size"?()=>setFilterClicked(""):()=>setFilterClicked("size"):()=>setFilterClicked("size")}>Size</p>
                     <div className={filterClicked==="size"?"Onclick onSize active":"Onclick onSize"}><Size/></div>
                 </div>
                 <div className="Color" >
-                    <p className={getProp(queries,"colorCat")?`BigFilter activeCat`:'BigFilter'} onClick={filterClicked?filterClicked==="color"?()=>setFilterClicked(""):()=>setFilterClicked("color"):()=>setFilterClicked("color")}>Culoare</p>
+                    <p className={getProp(queries,"colorCat")?`BigFilter activeCat`:'BigFilter'} onClick={filterClicked?filterClicked==="color"?()=>setFilterClicked(""):()=>setFilterClicked("color"):()=>setFilterClicked("color")}>Color</p>
                     <div className={filterClicked==="color"?"Onclick onColor active":"Onclick onColor"}><Color/></div>
                 </div>
                 <div className="Brand" >
@@ -140,11 +102,11 @@ function Body1(){
                     <div className={filterClicked==="brand"?"Onclick onBrand active":"Onclick onBrand"}><Brand/></div>
                 </div>
                 <div className="Price" >
-                    <p className={getProp(queries,"priceCat")?`BigFilter activeCat`:'BigFilter'} onClick={filterClicked?filterClicked==="price"?()=>setFilterClicked(""):()=>setFilterClicked("price"):()=>setFilterClicked("price")}>Pret</p>
+                    <p className={getProp(queries,"priceCat")?`BigFilter activeCat`:'BigFilter'} onClick={filterClicked?filterClicked==="price"?()=>setFilterClicked(""):()=>setFilterClicked("price"):()=>setFilterClicked("price")}>Price</p>
                     <div className={filterClicked==="price"?"Onclick onPrice active":"Onclick onPrice"}><Pret/></div>
                 </div>
                 <div className="Sale" >
-                    <Link className={getProp(queries,"saleCat")?`BigFilter activeCat`:'BigFilter'} to={getProp(queries,"saleCat")?`/2/products/${removeProp(queries,"saleCat")}`:`/2/products/${addProp(queries,"saleCat","true")}`}>Reducere</Link>
+                    <Link className={getProp(queries,"saleCat")?`BigFilter activeCat`:'BigFilter'} to={getProp(queries,"saleCat")?`/2/products/${removeProp(queries,"saleCat")}`:`/2/products/${addProp(queries,"saleCat","true")}`}>On sale</Link>
                 </div>
             </div>}
             {window.location.href.includes("products")&&<div className="ItemsContainer">

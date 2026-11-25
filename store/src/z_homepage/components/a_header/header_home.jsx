@@ -5,6 +5,7 @@ import categoriiHeader from "../../../z_site2/data2/categorii";
 import {useSelector, useDispatch} from 'react-redux';
 import { resetProductsArray, resetSearchProductsArray, getSearchProducts } from "../../../redux/Products/products.actions";
 import ItemCard from "../../../z_site2/components2/b_body/itemCard";
+import { getProp } from '../../../utils/query';
 
 const mapState = ({user, products}) =>({
     currentUser: user.currentUser,
@@ -24,16 +25,6 @@ function HeaderHome(){
     // const searchResultItems = productsArray
     const searchResultItems = searchProductsArray
 
-    function getProp(q,s1){
-        if(!q)return false;
-        let idx1=q.indexOf(`${s1}`)
-        if(idx1>=0){
-            let idx2=q.indexOf('&',idx1)
-            if(idx2===-1)idx2=q.length
-            let one = q.substring(idx1+1+s1.length,idx2)
-            return one;
-        }else return false;
-    }
 
     useEffect(() => {
         if (searchValue.trim() === "") {
@@ -53,17 +44,6 @@ function HeaderHome(){
 
     function submitSearch(e){
         e.preventDefault()
-        console.log("pressed")
-        for(const prop in categoriiHeader[genSelect]["sub_ctgr1"]){
-            if(prop === searchValue) {
-            console.log(`${prop} : ${searchValue}`)}
-            for(const prop2 in categoriiHeader[genSelect]["sub_ctgr1"][prop]){
-                if(prop2 === searchValue)
-                console.log(`${prop}-${prop2} : ${searchValue}`)
-                if(categoriiHeader[genSelect]["sub_ctgr1"][prop][prop2].includes(searchValue))
-                console.log(`${prop}-${prop2}-[] : ${searchValue}`)
-            }
-        }
     }
 
     function changeSearchValue(e){
@@ -187,7 +167,7 @@ function HeaderHome(){
                                             <div key={index} className="searchProductCard">
                                                 <ItemCard className="Card" item={item} currentUser={currentUser} favorite={currentUser?.favorites.includes(item.id)}/>
                                                 <Link onClick={() => setSearchShow(0)} to={`/2/item/gen=${item.gen}&category=${item.category[item.category.length-1]}&name=${item.name}&color=${item.colors[0]||'color'}&id=${item.id}&groupId=${item.groupId}`}>
-                                                    <p className="productSearchInfo">{item.name} : {item.price} RON</p>
+                                                    <p className="productSearchInfo">{item.name} : {item.price} lei</p>
                                                 </Link>
                                             </div>
                                         )

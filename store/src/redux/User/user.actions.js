@@ -23,7 +23,6 @@ export const signInUser = ({ email, password }) => async dispatch => {
             payload: true
         });
     } catch (err) {
-        console.log(err);
         dispatch({
             type: userTypes.SIGN_IN_FAILURE,
             payload: "Email or password is incorrect"
@@ -34,10 +33,9 @@ export const signInUser = ({ email, password }) => async dispatch => {
 
 export const signUpUser = ({displayName ,email, password, confirmPassword}) => async dispatch => {
     if(password !== confirmPassword){
-        const err = 'Passowrd Don\'t match';
         dispatch({
             type: userTypes.SIGN_UP_ERROR,
-            payload: err
+            payload: ["Passwords don't match."]
         });
         return;
     }
@@ -49,25 +47,33 @@ export const signUpUser = ({displayName ,email, password, confirmPassword}) => a
             payload: true
         });
     } catch (err) {
-        console.log(err)
+        const messages = {
+            'auth/email-already-in-use': 'An account with this email already exists.',
+            'auth/weak-password': 'The password must have at least 6 characters.',
+            'auth/invalid-email': 'This email address is not valid.',
+        };
+        dispatch({
+            type: userTypes.SIGN_UP_ERROR,
+            payload: [messages[err.code] || 'Could not create the account. Please try again.']
+        });
     }
 };
 
 export const signInWithGoogle = () => async dispatch => {
     try {
-        // console.log('sign in with google started')
-       await signInWithPopup(auth,GoogleProvider)
-       .then(() =>{
-        //    console.log("googlesign in")
-        //    console.log(auth.currentUser)
-        // console.log('sign in with google finished')
-           dispatch({
-               type: userTypes.SIGN_IN_SUCCESS,
-               payload: true
-           });
-       });
+        await signInWithPopup(auth, GoogleProvider);
+        dispatch({
+            type: userTypes.SIGN_IN_SUCCESS,
+            payload: true
+        });
     } catch (err) {
-        //  console.log(err)
-        //  console.log('sign in with google finished')
+        // closing the popup is not an error worth showing
+        if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request') return;
+        dispatch({
+            type: userTypes.SIGN_IN_FAILURE,
+            payload: err.code === 'auth/unauthorized-domain'
+                ? "Google login is not enabled for this domain yet."
+                : "Google sign in failed. Please try again."
+        });
     }
 };

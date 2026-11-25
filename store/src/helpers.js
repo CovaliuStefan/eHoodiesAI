@@ -1,7 +1,6 @@
-// const API = 'http://localhost:8080';
-// const API = 'https://express-payserver.herokuapp.com';
-const API = 'https://payserverfornetlify.netlify.app';
-
+// Base URL of the payment server (Netlify functions). Set REACT_APP_PAYMENT_API
+// in .env.local to use your own, for example http://localhost:8888 with `netlify dev`.
+const API = process.env.REACT_APP_PAYMENT_API || 'https://payserverfornetlify.netlify.app';
 
 export async function fetchFromAPI(endpoint, opts){
     const { method, body } = { method: 'POST', body: null, ...opts};
@@ -14,10 +13,8 @@ export async function fetchFromAPI(endpoint, opts){
         ...(body && {body: JSON.stringify(body) }),
     });
 
-    return res.json();
+    let data = {};
+    try { data = await res.json(); } catch (e) { /* empty body */ }
+    if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+    return data;
 }
-
-// [[redirects]]
-//  from = "/*"
-//  to = "/index.html"
-//  status = 200

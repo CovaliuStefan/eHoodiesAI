@@ -12,7 +12,7 @@ const AdminUser = () => {
 
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
-            if (user && user.uid === 'SErKUjvttkgb1INgI7ZHsDA6ZPG2') {
+            if (user && user.uid === process.env.REACT_APP_ADMIN_UID) {
                 setIsAuthenticated(true);
             } else {
                 setIsAuthenticated(false);

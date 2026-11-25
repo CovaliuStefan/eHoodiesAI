@@ -1,6 +1,7 @@
 const { initializeApp } =require ('firebase/app');
 const { getFirestore, collection, query, where, getDocs, doc, setDoc} =require ('firebase/firestore');
 // const {firebaseConfig} =require ('./config');
+require('dotenv').config();
 
 const firebaseConfig = {
     apiKey: process.env.FIREBASE_API_KEY,
@@ -45,10 +46,10 @@ const handleCreateTransaction = async (session,itemsData) => {
         await setDoc(doc(firestore, "transactions", `${session.payment_intent}`), {
             "aAaFastDATA":{
                 "email":session.customer_details.email,
-                "name":session.customer_details.name,
-                "postal_code":session.shipping.address.postal_code,
-                "city":session.shipping.address.city,
-                "country":session.shipping.address.country,
+                "name":session.customer_details?.name||null,
+                "postal_code":session.shipping?.address?.postal_code||null,
+                "city":session.shipping?.address?.city||null,
+                "country":session.shipping?.address?.country||null,
                 "amount_subtotal":session.amount_subtotal,
                 "amount_total":session.amount_total,
                 "payment_method_types":session.payment_method_types,
@@ -71,4 +72,5 @@ const handleCreateTransaction = async (session,itemsData) => {
 // module.exports = handleFetchProducts;
 exports.handleFetchProducts = handleFetchProducts;
 exports.handleCreateTransaction = handleCreateTransaction;
+
 

@@ -107,7 +107,6 @@ function Slider_products({title, category, gen, color, brand, onSale, size}){
         }
         
         getProductsReturn(filters).then((item)=>{
-            console.log(`Slider_products {${title}}--> getProductsReturn`)
             setItem_data(item)
         }).catch((err)=>{console.log("ERROR " +err)})
 

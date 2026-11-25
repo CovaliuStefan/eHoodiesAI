@@ -37,7 +37,6 @@ export const addCartItem = (cartArray,itemId,quantityNum) => dispatch => {
         });
         }
     } catch (err) {
-        console.log(err)
     }
 };
 

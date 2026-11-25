@@ -5,13 +5,12 @@ import { persistStore } from 'redux-persist';
 
 import rootReducer from './rootReducer';
 
-export const middlewares = [thunk, logger];
+// the logger is noisy, keep it for development only
+export const middlewares = process.env.NODE_ENV === 'production' ? [thunk] : [thunk, logger];
 
 export const store = createStore(rootReducer, applyMiddleware(...middlewares));
 
 export const persistor = persistStore(store)
 
-export default {
-    store,
-    persistor
-}; 
+const redux = { store, persistor };
+export default redux; 

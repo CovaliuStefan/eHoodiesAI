@@ -113,7 +113,7 @@
 //   // }
 // }
 const stripe = require('stripe')(process.env.STRIPE_SK_TEST);
-const {handleCreateTransaction, testTransactionCreate} = require('../firebase/utils');
+const {handleCreateTransaction} = require('../firebase/utils');
 
 
 exports.handler = async ({ body, headers }) => {

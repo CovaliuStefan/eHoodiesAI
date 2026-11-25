@@ -9,7 +9,9 @@ import {store,persistor} from './redux/createStore';
 import {Elements} from '@stripe/react-stripe-js';
 import {loadStripe} from '@stripe/stripe-js';
 
-const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PK_TEST);
+// if Stripe.js is blocked (ad blockers, offline) the shop still has to load
+const stripeKey = process.env.REACT_APP_STRIPE_PK_TEST;
+const stripePromise = stripeKey ? loadStripe(stripeKey).catch(() => null) : null;
 
 const root = ReactDOM.createRoot(document.getElementById("root"))
 

@@ -19,6 +19,5 @@ export const getTransactions = (filters={},sort) => async dispatch => {
             payload: transactions
         });
     } catch (err) {
-        console.log(err)
     }
 };

@@ -8,12 +8,12 @@ function BodyHome(){
     return(
         <div>
             <BannerHome />
-            <CategoryImage gen={"woman"} ctgr={"three"} title={'Daily Discount'} description={"This product has a discount"}/>
-            <SliderProducts title={"News"} gen={"man"} category={"imbracaminte"}/>
-            <SliderCategories gen={"woman"} ctgr={["one","two","three","four","oneg","twog","threeg","fourg"]} title={'Noua colectie'} description={"Descopera cele mai noi modele"}/>
-            <SliderProducts title={"Cele mai vandute"} gen={"woman"} category={"imbracaminte"}/>
-            <CategoryImage gen={"woman"} ctgr={"one"} title={'Recomandat pentru tine'} description={"Descopera cel mai nou produs, doar pentru tine"}/>
-            <SliderProducts title={"Releases"} category={"imbracaminte"}/>
+            <CategoryImage gen={"woman"} ctgr={"three"} title={'Deal of the day'} description={"Today's pick, now at a lower price"}/>
+            <SliderProducts title={"New arrivals"} gen={"man"} category={"imbracaminte"}/>
+            <SliderCategories gen={"woman"} ctgr={["one","two","three","four","oneg","twog","threeg","fourg"]} title={'New collection'} description={"Discover the latest designs"}/>
+            <SliderProducts title={"Best sellers"} gen={"woman"} category={"imbracaminte"}/>
+            <CategoryImage gen={"woman"} ctgr={"one"} title={'Picked for you'} description={"Our newest piece, just for you"}/>
+            <SliderProducts title={"More to explore"} category={"imbracaminte"}/>
         </div>
     )
 }

@@ -13,6 +13,12 @@ const mapState = ({ user, products, cart }) => ({
     cartItemsArray: cart.cartItemsArray
 });
 
+// a broken image path should not crash the whole cart page
+function cartImage(path) {
+    try { return require(`../../z_site2/data2${path}`); }
+    catch (e) { return require("../../z_site2/data2/images/hoodie.jpg"); }
+}
+
 function CartPage() {
     const dispatch = useDispatch();
     const { currentUser, productsArray, cartItemsArray } = useSelector(mapState);
@@ -61,7 +67,7 @@ function CartPage() {
             <div className="top">
                 <Link className="back fa fa-chevron-left" to="/"></Link>
                 <p className="cartTitle">Cart</p>
-                <p className="totalPrice">Total: {result.length ? pretCart(result) : "0"}$</p>
+                <p className="totalPrice">Total: {result.length ? pretCart(result) : "0"} lei</p>
             </div>
 
             <div className="checkandclear">
@@ -76,12 +82,12 @@ function CartPage() {
                     return (
                         <div key={index} className="cartItem">
                             <Link to={`/2/item/gen=${item.gen}&category=${item.category[item.category.length - 1]}&name=${item.name}&color=${item.colors[0] || 'color'}&id=${item.id}&groupId=${item.groupId}`}>
-                                <img className="Image" src={require(`../../z_site2/data2${item.image[0]}`)} alt={item.name} />
+                                <img className="Image" src={cartImage(item.image[0])} alt={item.name} />
                             </Link>
 
                             <div className="cartDetails">
 								<p className="itemName">{item.name}</p>
-								<p className="itemPrice">Price: {item.price}$</p>
+								<p className="itemPrice">Price: {item.price} lei</p>
 
 								<div className="quantityRemoveContainer">
 									<div className="quantityControl">

@@ -15,6 +15,7 @@ const StripeCheckout=()=>{
     const stripe = useStripe();
 
     const [showLoading,setShowLoading] = useState(0);
+    const [error,setError] = useState('');
 
     function toObject(arr) {
         var rv = {};
@@ -25,29 +26,22 @@ const StripeCheckout=()=>{
 
     async function handleGuestCheckout(e){
         e.preventDefault();
-        const line_items = currentUser? await currentUser["cart"] : toObject(cartItemsArray)
+        setError('');
+        const line_items = currentUser ? currentUser["cart"] : toObject(cartItemsArray)
 
-        if(!Object.keys(line_items).length)return setShowLoading(0);
-        // fetch('https://payserverfornetlify.netlify.app/.netlify/functions/hi')
-        // .then((res) => res.json())
-        // .then((data) => {
-        //     console.log(data)
-        // })
-        // .catch((err) => {
-        //     console.log("Error: ", err)
-        // })
+        if(!Object.keys(line_items || {}).length) return setError('Your cart is empty.');
+        if(!stripe) return setError('Payments could not be loaded. Disable your ad blocker and refresh.');
 
-        const response = await fetchFromAPI('.netlify/functions/create-checkout-session',{
-            body: { line_items, customer_email: email },
-        });
-        console.log(response)
-        const { sessionId } = await response; 
-        console.log(sessionId)
-        const {error} = await stripe.redirectToCheckout({
-            sessionId
-        });
-        if(error){
-            console.log(error)
+        setShowLoading(1);
+        try {
+            const { sessionId } = await fetchFromAPI('.netlify/functions/create-checkout-session',{
+                body: { line_items, customer_email: email, origin: window.location.origin },
+            });
+            const { error } = await stripe.redirectToCheckout({ sessionId });
+            if(error) throw new Error(error.message);
+        } catch(err) {
+            setError(err.message || 'Something went wrong. Please try again.');
+            setShowLoading(0);
         }
     }
 
@@ -64,11 +58,12 @@ const StripeCheckout=()=>{
             <div className="email">
                 <input required type='email' onChange={e => setEmail(e.target.value)} placeholder='Email' value={email} className="emailInput"/>
             </div>
-            <div className="checkout" onClick={()=>setShowLoading(1)}>
+            <div className="checkout">
                 <button type="submit" className="submitButton">
                     Checkout
                 </button>
             </div>
+            {error && <p role="alert" style={{color:'#b00020',fontSize:'0.9rem',marginTop:10}}>{error}</p>}
         </form>
     )
 }

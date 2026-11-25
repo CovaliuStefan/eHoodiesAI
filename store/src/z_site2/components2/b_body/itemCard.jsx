@@ -19,12 +19,12 @@ function ItemCard({item, currentUser, favorite}){
             {item.category && <>
             <Link to={`/2/item/gen=${item.gen}&category=${item.category[item.category.length-1]}&name=${item.name}&color=${item.colors[0]||'color'}&id=${item.id}&groupId=${item.groupId}`}>
            {/* <img className="Image" src={item.image[imageNumber]} alt=""/> */}
-           <img className="Image" src={cardImg} alt=""/>
+           <img className="Image" src={cardImg} alt={item.name} loading="lazy"/>
            {/* <img className="Image" src={require(`../../data2${item.image[imageNumber]}`).default} alt=""/> */}
             </Link>
             <div onClick={()=>handleUpdateFavorites(currentUser,item.id)} className={favorite?`AddToFavorites fa fa-heart`:`AddToFavorites fa fa-heart-o`}></div>
            <p className="Name">{item.name}</p>
-           <p className="Price">{item.price}</p>
+           <p className="Price">{item.price} lei</p>
            <div className="Colors">
             {item.colors ? item.colors.map((i,index)=>{
                 return <div className="LittleColor" key={index} style={{backgroundColor:`#${i}`, width:"10px",height:"10px",borderRadius:"50%",display:"inline-block",margin:"0 2px"}}></div>

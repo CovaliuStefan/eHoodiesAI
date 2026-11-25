@@ -10,6 +10,10 @@ const mapState = ({ user, transactions }) => ({
     transactionsArray: transactions.transactionsArray
 });
 
+// older orders were charged in USD, newer ones in RON
+const money = (cents, currency = 'usd') =>
+    new Intl.NumberFormat('en', { style: 'currency', currency: currency.toUpperCase() }).format((cents || 0) / 100);
+
 function ProfilePage() {
     const dispatch = useDispatch();
     const { currentUser, transactionsArray } = useSelector(mapState);
@@ -45,7 +49,7 @@ function ProfilePage() {
                     {showTransactions ? "Hide Transactions" : `Show All My ${result.length} Transactions`}
                 </p>
             ) : (
-                <p className="noTransactions">Buy Something</p>
+                <p className="noTransactions">You have no orders yet. <Link to="/">Start shopping</Link></p>
             )}
 
             {result.length && showTransactions
@@ -53,11 +57,12 @@ function ProfilePage() {
                     let dateCal = new Date(item.aAaFastDATA.date_numeric).toLocaleDateString("en-US");
                     let dateHour = new Date(item.aAaFastDATA.date_numeric).toLocaleTimeString("en-US");
 
+                    const parentCurrency = item.currency;
                     return (
                         <div key={index} className="transactionCard">
                             <div className="transactionHeader">
                                 <p>Transaction #{index + 1}</p>
-                                <p className="amount">Total Paid {item.amount_total / 100}$</p>
+                                <p className="amount">Total Paid {money(item.amount_total, item.currency)}</p>
                             </div>
 
                             <div className="transactionDetails">
@@ -69,7 +74,7 @@ function ProfilePage() {
                                 {item.aAaFastDATA.items.map((item, idx) => (
                                     <div key={idx} className="transactionItem">
                                         <p>{item.itemName} (x{item.quantity})</p>
-                                        <p>{item.amount_total / 100}$</p>
+                                        <p>{money(item.amount_total, parentCurrency)}</p>
                                     </div>
                                 ))}
                             </div>

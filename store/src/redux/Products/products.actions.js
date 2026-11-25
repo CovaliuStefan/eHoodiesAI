@@ -1,6 +1,20 @@
 import productsTypes from "./products.types";
 import { handleFetchProducts } from "../../firebase/utils";
 
+// filters Firestore can't do in one query: price range and several sizes
+const applyClientFilters = (products, filters) => {
+    let list = products;
+    if (filters.price1 && filters.price2) {
+        const min = parseFloat(filters.price1.value);
+        const max = parseFloat(filters.price2.value);
+        list = list.filter(item => Number(item.price) >= min && Number(item.price) <= max);
+    }
+    if (filters.sizes) {
+        list = list.filter(item => filters.sizes.value.some(sz => item.size && item.size[sz]));
+    }
+    return list;
+};
+
 export const resetProductsArray = () =>({
     type: productsTypes.RESET_PRODUCTS_ARRAY
 });
@@ -39,8 +53,7 @@ export const getProducts = (filters={},sort) => async dispatch => {
         } 
         else proDucts = await handleFetchProducts(filters)
 
-        if(filters.price1 && filters.price2){
-        proDucts = proDucts.filter(item=>item.price>=filters.price1.value && item.price<=filters.price2.value)}
+        proDucts = applyClientFilters(proDucts, filters)
 
         if(proDucts.length>1 && sort==="rec")
         proDucts.sort((a,b)=>b.points-a.points)
@@ -57,7 +70,6 @@ export const getProducts = (filters={},sort) => async dispatch => {
             payload: proDucts
         });
     } catch (err) {
-        console.log(err)
     }
 };
 
@@ -95,13 +107,11 @@ export const getProductsReturn = async(filters={}) => {
         } 
         else proDucts = await handleFetchProducts(filters)
 
-        if(filters.price1 && filters.price2){
-            proDucts = proDucts.filter(item=>item.price>=filters.price1.value && item.price<=filters.price2.value)}
+        proDucts = applyClientFilters(proDucts, filters)
         // console.log(proDucts)
         
         return proDucts
     } catch (err) {
-        console.log(err)
     }
 };
 
@@ -144,8 +154,7 @@ export const getSearchProducts = (filters={},sort) => async dispatch => {
         } 
         else proDucts = await handleFetchProducts(filters)
 
-        if(filters.price1 && filters.price2){
-        proDucts = proDucts.filter(item=>item.price>=filters.price1.value && item.price<=filters.price2.value)}
+        proDucts = applyClientFilters(proDucts, filters)
 
         if(proDucts.length>1 && sort==="rec")
         proDucts.sort((a,b)=>b.points-a.points)
@@ -162,6 +171,5 @@ export const getSearchProducts = (filters={},sort) => async dispatch => {
             payload: proDucts
         });
     } catch (err) {
-        console.log(err)
     }
 };

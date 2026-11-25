@@ -2,6 +2,7 @@ import { initializeApp } from 'firebase/app';
 import { getFirestore, setDoc, doc, getDoc, getDocs, updateDoc, collection, query, where, increment, deleteField, arrayRemove, arrayUnion } from "firebase/firestore"
 import {getAuth, GoogleAuthProvider } from "firebase/auth"
 import {firebaseConfig} from './config';
+import { getDemoProducts } from './demoData';
 initializeApp(firebaseConfig);
 
 export const auth = getAuth();
@@ -20,7 +21,6 @@ GoogleProvider.setCustomParameters({prompt:'select_account'});
 //   });
 
 export const handleUserProfile = async (userAuth, additionalData) =>{
-    console.log(`HANDLE USER PROFILE ${!userAuth?"NO USER":""}`)
     if(!userAuth) return ;
     const {uid}=userAuth;
     const userRef = doc(firestore, "users",`${uid}`);
@@ -29,7 +29,6 @@ export const handleUserProfile = async (userAuth, additionalData) =>{
     // console.log(snapshot["_document"]["data"]["value"]["mapValue"]["fields"])
     if(!snapshot.exists()){
         const moreUserInfoRef = doc(firestore, "users",`${uid}`,"moreUserInfo","cartItems");
-        console.log("HANDLE USER PROFILE CREATE USER")
         const {displayName,email}=userAuth;
         const timestamp = new Date();
         try{
@@ -44,14 +43,12 @@ export const handleUserProfile = async (userAuth, additionalData) =>{
             })
             await setDoc(moreUserInfoRef,{},{merge:true})
         }catch(err){
-            console.log(err)
         }
     }
     return userRef;
 } 
 
 export const handleFetchProducts = async(filters) => {
-    console.log("HANDLE FETCH PRODUCTS")
     // console.log(filters)
     return new Promise((resolve,reject)=>{
         let ref = collection(firestore,"items");
@@ -71,23 +68,23 @@ export const handleFetchProducts = async(filters) => {
             // ...filters.price2 ? [where("price", filters["price2"]["operator"], parseFloat(filters["price2"]["value"]))]: []
         ]
         if(filters) ref = query(ref, ...queryConstraints)
-        getDocs(ref).then(snapshot=>{
-            const productsArray = [...snapshot.docs.map(doc =>{
-                return {
-                    ...doc.data(),
-                    documentID: doc.id
-                }
-            })]
-            resolve(productsArray);
+        const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('firestore timeout')), 8000));
+        Promise.race([getDocs(ref), timeout]).then(snapshot=>{
+            const productsArray = snapshot.docs.map(doc => ({
+                ...doc.data(),
+                documentID: doc.id
+            }));
+            // empty database -> show the bundled catalog instead of a blank shop
+            resolve(productsArray.length ? productsArray : getDemoProducts(filters));
         }).catch(err => {
-            reject(err);
+            console.warn('Firestore unavailable, using the local catalog.', err.message);
+            resolve(getDemoProducts(filters));
         })
     })
 }
 
 //PENTRU CARTUL DIN USER
 export const handleFetchCart = async (userAuth) =>{
-    console.log(`HANDLE FETCH CART ITEMS ${!userAuth?"NO USER":""}`)
     return new Promise((resolve,reject)=>{
         if(!userAuth) reject("No user") ;
         const arr =[...Object.keys(userAuth.cart)]
@@ -97,7 +94,6 @@ export const handleFetchCart = async (userAuth) =>{
 
 //PENTRU CARTUL DIN USER
 export const handleUpdateCart = async (userAuth,itemId,incrementValue) =>{
-    console.log(`HANDLE UPDATE CART ${!userAuth?"NO USER":""}`)
     if(!userAuth) return ;
     const {uid}=userAuth;
     const userRef = doc(firestore, "users",`${uid}`);
@@ -105,7 +101,6 @@ export const handleUpdateCart = async (userAuth,itemId,incrementValue) =>{
     if(snapshot.exists()){
         const data = snapshot.data()
         if(itemId==="clearCart"){
-            console.log("RESET CART")
             await updateDoc(userRef, {
                 'cart': {}
             }); 
@@ -126,7 +121,6 @@ export const handleUpdateCart = async (userAuth,itemId,incrementValue) =>{
 } 
 
 export const handleUpdateFavorites = async (userAuth,itemId) =>{
-    console.log(`HANDLE UPDATE FAVORITES ${!userAuth?"NO USER":""}`)
     if(!userAuth) return ;
     const {uid}=userAuth;
     const favRef = doc(firestore, "users",`${uid}`);
@@ -143,7 +137,6 @@ export const handleUpdateFavorites = async (userAuth,itemId) =>{
 }
 
 export const handleFetchTransactions = async(filters) => {
-    console.log("HANDLE FETCH TRANSACTIONS")
     return new Promise((resolve,reject)=>{
         let ref = collection(firestore,"transactions");
         const queryConstraints = [

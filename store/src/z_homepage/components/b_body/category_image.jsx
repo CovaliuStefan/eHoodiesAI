@@ -15,7 +15,7 @@ function CategoryImage({gen,ctgr,title,description}){
 					<div className="text">
 						<div className="title">{categorii[gen==="man"?0:gen==="woman"?1:gen==="child"?2:0]["collections"][ctgr]?categorii[gen==="man"?0:gen==="woman"?1:gen==="child"?2:0]["collections"][ctgr]["title"]:`${title}`}</div>
 						<div className="moreText">{categorii[gen==="man"?0:gen==="woman"?1:gen==="child"?2:0]["collections"][ctgr]?categorii[gen==="man"?0:gen==="woman"?1:gen==="child"?2:0]["collections"][ctgr]["text"]:`${description}`}</div>
-						<button>Catre</button>
+						<button>Shop now</button>
 					</div>
 				</div>
 				<div className="right">
@@ -24,7 +24,7 @@ function CategoryImage({gen,ctgr,title,description}){
 					<div className="text">
 						<div className="title">{categorii[gen==="man"?0:gen==="woman"?1:gen==="child"?2:0]["collections"][ctgr]?categorii[gen==="man"?0:gen==="woman"?1:gen==="child"?2:0]["collections"][ctgr]["title"]:`${title}`}</div>
 						<div className="moreText">{categorii[gen==="man"?0:gen==="woman"?1:gen==="child"?2:0]["collections"][ctgr]?categorii[gen==="man"?0:gen==="woman"?1:gen==="child"?2:0]["collections"][ctgr]["text"]:`${description}`}</div>
-						<button style={{color:"unset", textDecoration:"underline"}}>Catre</button>
+						<button style={{color:"unset", textDecoration:"underline"}}>Shop now</button>
 					</div>
 				</div>
             </div>

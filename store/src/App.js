@@ -24,25 +24,23 @@ function App(){
   const dispatch = useDispatch();
 
   useEffect(()=>{
+    let unsubUser = null;
     const authListener = auth.onAuthStateChanged(async userAuth =>{
+      // stop listening to the previous user's document before switching
+      if(unsubUser){ unsubUser(); unsubUser = null; }
       if(userAuth){
-        console.log("USE EFFECT USER EXISTS")
         const userRef = await handleUserProfile(userAuth);
-        const unsub = onSnapshot(userRef, (snapshot) =>{
+        unsubUser = onSnapshot(userRef, (snapshot) =>{
           dispatch(setCurrentUser({
             ...snapshot.data()
           }));
         })
-        return () =>{
-          console.log("UNSUBSCRIBE SNAPSHOT") 
-          unsub()
-        }
+        return;
       }
-      console.log("USE EFFECT USER DOESNT EXISTS")
       dispatch(setCurrentUser(userAuth))
     });
     return () =>{
-      console.log("UNSUBSCRIBE AUTH LISTENER") 
+      if(unsubUser) unsubUser();
       authListener();
     };
   },[dispatch])
@@ -67,7 +65,7 @@ function App(){
             <Route path=":queries" element={<ItemPage/>}/>
           </Route>
         </Route>
-        <Route path="*" element={<Link to='/'>404 Not Found! Home</Link>}/>
+        <Route path="*" element={<div style={{minHeight:'70vh',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:12}}><h1 style={{fontSize:'4rem',margin:0}}>404</h1><p>This page doesn't exist.</p><Link to='/' style={{background:'#111',color:'#fff',padding:'10px 22px',borderRadius:6,textDecoration:'none'}}>Back to the shop</Link></div>}/>
       </Routes>
       </BrowserRouter>
   );

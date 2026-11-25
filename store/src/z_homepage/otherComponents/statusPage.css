@@ -1,0 +1,9 @@
+.statusPage { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 10px; }
+.statusPage h1 { font-size: 1.8rem; margin: 8px 0 0; }
+.statusPage p { color: #6b6b6b; max-width: 440px; }
+.statusIcon { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-size: 2.2rem; color: #fff; }
+.statusIcon.ok { background: #15803d; }
+.statusIcon.no { background: #b91c1c; }
+.statusActions { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; justify-content: center; }
+.statusBtn { background: #111; color: #fff; padding: 11px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid #111; }
+.statusBtn.ghost { background: #fff; color: #111; }

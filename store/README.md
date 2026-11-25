@@ -1,70 +1,45 @@
-# Getting Started with Create React App
+# eHoodies
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A clothing store I started in high school and kept improving: React front end, Firebase for data and login, Stripe for payments, and an AI stylist that suggests a full outfit for the product you are looking at.
 
-## Available Scripts
+**Live demo:** _add your link here_
 
-In the project directory, you can run:
+## What it does
 
-### `npm start`
+- Catalog of 300 products with search, categories and filters (size, color, brand, price, sale) and sorting.
+- Products with several colors are grouped, so you switch color on the product page instead of seeing duplicates in the catalog.
+- Sign up with email or Google, favorites list, cart that follows the account, and order history on the profile page.
+- Stripe Checkout. Prices are checked on the server from the database, so they can't be changed from the browser.
+- AI outfit stylist (OpenRouter, called through a small serverless function so the key stays private). If the AI is unavailable it falls back to a rule-based suggestion.
+- Admin page to add products.
+- If Firestore can't be reached (quota, offline), the app falls back to a bundled copy of the catalog, so the demo never loads empty.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+React 18, Redux (+ redux-persist), React Router 6, Firebase Auth and Firestore, Stripe, Node/Express payment server (`server/payserver`), Netlify functions.
 
-### `npm test`
+## Run it
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+cd store
+cp .env.example .env.local   # fill in your Firebase and Stripe keys
+npm install
+npm start
+```
 
-### `npm run build`
+Without Firebase keys the shop still runs on the bundled catalog. Logging in and checkout need real keys.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Test payment: card `4242 4242 4242 4242`, any future date, any CVC.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Deploy (free)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The `store` folder is a static React app, so Netlify, Vercel or Cloudflare Pages all work. On Netlify:
 
-### `npm run eject`
+1. Import the repo, set **base directory** to `store` (build `npm run build`, publish `build`; `netlify.toml` already says so).
+2. Add the variables from `.env.example` in Site settings > Environment variables, plus `OPENROUTER_API_KEY` for the stylist.
+3. In Firebase Authentication > Settings > Authorized domains, add your Netlify domain (needed for Google login).
+4. In the payment server, set the site URL used for the Stripe success/cancel redirects to your new domain.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Notes
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The store UI uses Romanian category names because they are the keys in the database.
