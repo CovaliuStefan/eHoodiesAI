@@ -1,0 +1,192 @@
+openapi: 3.0.3
+info:
+  title: eHoodies payment API
+  version: 1.0.0
+  description: |
+    Netlify functions behind the shop's checkout. Prices are always read from Firestore on the
+    server. Browser calls are allowed only from the origins listed in `ALLOWED_ORIGINS` (and localhost).
+servers:
+  - url: https://YOUR-PAYMENT-SITE.netlify.app/.netlify/functions
+    description: Deployed functions
+  - url: http://localhost:8888/.netlify/functions
+    description: netlify dev
+paths:
+  /create-checkout-session:
+    post:
+      summary: Start a Stripe Checkout session for a cart
+      description: |
+        Validates the cart and email, reads the products from Firestore, creates a Stripe Checkout
+        session in RON with a fixed shipping rate, and returns the hosted payment page url.
+        Rate limited to 15 requests per minute per IP.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+      responses:
+        '200':
+          description: Session created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckoutResponse'
+        '400':
+          description: Empty cart, too many products (over 50), invalid email, or products that no longer exist
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '403':
+          description: Origin not allowed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '413':
+          description: Body larger than 10 KB
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '429':
+          description: Too many requests
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '502':
+          description: Stripe could not create the session
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+    options:
+      summary: CORS preflight
+      responses:
+        '204': { description: No content }
+  /order-status:
+    get:
+      summary: Was this checkout paid?
+      description: |
+        Used by the success page. The answer comes from Stripe, so opening `/success` by hand
+        proves nothing. The email is partly hidden. Rate limited to 30 requests per minute per IP.
+      parameters:
+        - name: session_id
+          in: query
+          required: true
+          schema:
+            type: string
+            pattern: '^cs_(test|live)_[A-Za-z0-9]{10,200}$'
+          example: cs_test_a1B2c3D4e5F6g7
+      responses:
+        '200':
+          description: Order status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderStatus'
+        '400':
+          description: Invalid session id
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404':
+          description: No such session
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '403':
+          description: Origin not allowed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '429':
+          description: Too many requests
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '502':
+          description: Stripe could not be reached
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /webhook:
+    post:
+      summary: Stripe webhook (called by Stripe, not by the browser)
+      description: |
+        Verifies the `Stripe-Signature` header against the raw body, ignores every event except
+        `checkout.session.completed`, and saves the order only if `payment_status` is `paid`.
+        The Firestore document id is the payment intent, so a retry can't create a duplicate.
+      parameters:
+        - name: Stripe-Signature
+          in: header
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: A Stripe event object
+      responses:
+        '200':
+          description: Event handled or ignored (`saved`, `not paid`, `ignored`)
+          content:
+            text/plain:
+              schema: { type: string }
+        '400':
+          description: Invalid signature
+        '405':
+          description: Method not allowed
+        '500':
+          description: The order could not be saved; Stripe will retry
+components:
+  schemas:
+    CheckoutRequest:
+      type: object
+      required: [line_items, customer_email]
+      properties:
+        line_items:
+          type: object
+          description: Product id to quantity. Quantities are capped at 20 per product.
+          additionalProperties:
+            type: integer
+            minimum: 1
+          example: { 'x7Fq2Lk9': 2, 'Pq81MzA0': 1 }
+        customer_email:
+          type: string
+          format: email
+          maxLength: 254
+        origin:
+          type: string
+          description: The shop's origin, used for the success and cancel urls only if it is allowed
+          example: https://ehoodies.netlify.app
+    CheckoutResponse:
+      type: object
+      properties:
+        sessionId:
+          type: string
+          example: cs_test_a1B2c3D4e5F6g7
+        url:
+          type: string
+          format: uri
+          description: Stripe hosted payment page, the browser redirects here
+    OrderStatus:
+      type: object
+      properties:
+        paid: { type: boolean }
+        paymentStatus:
+          type: string
+          enum: [paid, unpaid, no_payment_required]
+        amountTotal:
+          type: integer
+          description: In the smallest currency unit (bani)
+          example: 34500
+        currency:
+          type: string
+          example: ron
+        email:
+          type: string
+          nullable: true
+          example: m****@example.com
+    Error:
+      type: object
+      properties:
+        error: { type: string }

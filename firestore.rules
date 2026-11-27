@@ -1,0 +1,43 @@
+rules_version = '2';
+// Firestore rules for eHoodies. Paste them in Firebase console > Firestore > Rules.
+// Replace ADMIN_UID with the uid of your admin account.
+//
+// Orders are written by the payment server with the Firebase Admin SDK, which
+// ignores these rules, so browsers can't create, edit or delete anything in `transactions`.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // the catalog is public, only the admin can change it
+    match /items/{item} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == 'ADMIN_UID';
+    }
+
+    // every user can read their own profile and change only cart and favorites
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.uid == uid;
+      allow update: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                         .hasOnly(['cart', 'favorites', 'displayName']);
+      allow delete: if false;
+
+      match /moreUserInfo/{doc} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+
+    // a customer can only read the orders made with their own email
+    match /transactions/{id} {
+      allow read: if request.auth != null
+                  && resource.data.customer_details.email == request.auth.token.email;
+      allow write: if false;
+    }
+
+    // everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

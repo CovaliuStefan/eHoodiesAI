@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  store:
+    name: Front end (tests and build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: store
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: store/package-lock.json
+      - run: npm ci
+      - name: Unit tests
+        run: npm test
+        env:
+          CI: 'true'
+      - name: Production build
+        run: npm run build
+        env:
+          CI: 'false'   # lint warnings from older files should not fail the build
+
+  payment-api:
+    name: Payment API (tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server/netlify-payserver
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: server/netlify-payserver/package-lock.json
+      - run: npm ci
+      - run: npm test

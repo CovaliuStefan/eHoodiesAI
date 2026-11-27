@@ -1,0 +1,51 @@
+/* eHoodies design tokens. One system for the whole shop: warm paper, near black ink,
+   a single signal color used only for sale and key actions. Light and dark follow the OS. */
+:root {
+  color-scheme: light dark;
+
+  /* color: light-dark(light, dark) */
+  --paper:    light-dark(#f6f4ef, #0f0f0e);   /* page background */
+  --surface:  light-dark(#ffffff, #171716);   /* cards, popovers, inputs */
+  --surface-2:light-dark(#efece5, #1f1f1d);   /* placeholders, hover fills */
+  --ink:      light-dark(#121210, #f4f2ec);   /* text, primary buttons */
+  --ink-2:    light-dark(#4a4842, #c9c6bd);   /* secondary text */
+  --muted:    light-dark(#6f6c64, #9a978e);   /* captions, hints (4.5:1 on paper) */
+  --line:     light-dark(#e2ded4, #2a2a27);   /* borders, dividers */
+  --line-2:   light-dark(#cfcabd, #3a3a36);   /* input borders, hover borders */
+  --on-ink:   light-dark(#ffffff, #121210);   /* text on --ink */
+  --signal:   light-dark(#d9380f, #ff6a3d);   /* sale, badges, focus accent */
+  --signal-bg:light-dark(#fdece6, #2c1610);
+  --ok:       light-dark(#15803d, #4ade80);
+  --danger:   light-dark(#b42318, #ff8a80);
+
+  /* type */
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-xs: .75rem;  --text-sm: .875rem; --text-md: 1rem;
+  --text-lg: 1.125rem; --text-xl: 1.5rem; --text-2xl: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --text-hero: clamp(2.5rem, 1.5rem + 5vw, 5rem);
+
+  /* space (4px base) */
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem;
+
+  /* shape and depth */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .06), 0 1px 1px rgb(0 0 0 / .04);
+  --shadow-2: 0 12px 32px -8px rgb(0 0 0 / .18), 0 2px 6px rgb(0 0 0 / .06);
+
+  /* layout: equal left and right edges everywhere */
+  --edge: clamp(1rem, 4vw, 2.5rem);
+  --wrap: 1320px;
+  --header-h: 112px;
+
+  /* motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: 140ms; --t-med: 220ms;
+}
+
+/* manual override, set by a toggle: <html data-theme="dark|light"> */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+@media (max-width: 900px) { :root { --header-h: 104px; } }

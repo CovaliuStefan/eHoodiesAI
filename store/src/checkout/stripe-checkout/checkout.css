@@ -1,0 +1,5 @@
+/* Email + Checkout button inside the order summary */
+.checkout-form { display: grid; gap: var(--s-3); margin-top: var(--s-4); }
+.checkout-form__error { color: var(--danger); font-size: var(--text-sm); }
+.checkout-form .btn { min-height: 52px; font-size: var(--text-md); }
+.checkout-form .btn[aria-busy="true"] { gap: var(--s-3); }

@@ -1,0 +1,11 @@
+/* the footer sits on --ink, so it flips with the theme like the primary buttons do */
+.site-footer { background: var(--ink); color: var(--on-ink); margin-top: var(--s-9); }
+.footer-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: var(--s-7); padding-block: var(--s-8) var(--s-7); }
+.footer-logo { font-family: var(--font-display); font-weight: 800; font-size: 2rem; letter-spacing: -0.04em; margin-bottom: var(--s-3); }
+.footer-brand p:not(.footer-logo) { max-width: 38ch; opacity: .7; font-size: var(--text-sm); line-height: 1.6; }
+.footer-h { font-family: var(--font-body); font-size: var(--text-xs); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; opacity: .55; margin-bottom: var(--s-4); }
+.site-footer li + li { margin-top: var(--s-3); }
+.site-footer nav a { font-size: var(--text-sm); opacity: .85; transition: opacity var(--t-fast); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--t-med) var(--ease), opacity var(--t-fast); }
+.site-footer nav a:hover { opacity: 1; background-size: 100% 1px; }
+.footer-bottom { border-top: 1px solid color-mix(in srgb, var(--on-ink) 18%, transparent); padding-block: var(--s-5); font-size: var(--text-xs); opacity: .6; }
+@media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--s-6); } .footer-brand { grid-column: 1 / -1; } }

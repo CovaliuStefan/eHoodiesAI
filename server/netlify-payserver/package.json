@@ -1,0 +1,15 @@
+{
+  "name": "ehoodies-payserver",
+  "version": "1.0.0",
+  "description": "Stripe checkout and webhook for eHoodies (Netlify functions)",
+  "scripts": {
+    "test": "node --test test/server.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "stripe": "^14.25.0"
+  }
+}

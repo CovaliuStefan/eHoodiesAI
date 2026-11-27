@@ -1,0 +1,22 @@
+/* Profile (orders) and favorites */
+.profile { display: flex; align-items: center; gap: var(--s-4); min-width: 0; }
+.profile__avatar { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--ink); color: var(--on-ink); font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; }
+.profile__name { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.profile__email { color: var(--muted); font-size: var(--text-sm); overflow-wrap: anywhere; }
+
+.orders { display: grid; gap: var(--s-4); max-width: 760px; }
+.orders__title { font-size: var(--text-lg); }
+.order { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-5); display: grid; gap: var(--s-4); }
+.order__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
+.order__id { font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); }
+.order__total { font-weight: 700; font-variant-numeric: tabular-nums; }
+.order__meta { display: flex; align-items: center; gap: var(--s-3); color: var(--muted); font-size: var(--text-sm); }
+.pill { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--s-3); border-radius: var(--r-pill); font-size: var(--text-xs);
+  font-weight: 700; text-transform: capitalize; background: light-dark(#e6f4ea, #12261a); color: var(--ok); }
+.order__items { display: grid; gap: var(--s-2); border-top: 1px solid var(--line); padding-top: var(--s-4); }
+.order__item { display: flex; justify-content: space-between; gap: var(--s-4); font-size: var(--text-sm); color: var(--ink-2); }
+.order__item span:first-child { text-transform: capitalize; min-width: 0; overflow-wrap: anywhere; }
+.order__item span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+
+.favorites { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--s-5); }

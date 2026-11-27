@@ -1,0 +1,4 @@
+# Global local environment files
+.env
+.env.*
+!.env.example
