@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { config } from "../../config";
 import { createCheckoutSession } from "../../services/paymentApi";
 import "./checkout.css";
 
@@ -16,6 +18,8 @@ const StripeCheckout = () => {
     const [email, setEmail] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
+    const navigate = useNavigate();
+    const demo = !config.paymentConfigured;
 
     useEffect(() => {
         if (currentUser) setEmail(currentUser.email);
@@ -26,6 +30,9 @@ const StripeCheckout = () => {
         setError('');
         const lineItems = currentUser ? currentUser.cart : toObject(cartItemsArray);
         if (!Object.keys(lineItems || {}).length) return setError('Your cart is empty.');
+
+        // demo mode: no payment server, show the confirmation page and charge nothing
+        if (demo) { navigate('/success?demo=1'); return; }
 
         setLoading(true);
         try {
@@ -46,8 +53,9 @@ const StripeCheckout = () => {
                     placeholder="you@example.com" value={email} onChange={e => setEmail(e.target.value)}
                     aria-describedby={error ? "checkout-error" : undefined} />
             </div>
+            {demo && <p className="checkout-form__demo">Demo mode: payments are turned off. Checkout only shows the confirmation page, nothing is charged or saved.</p>}
             <button type="submit" className="btn btn--block" disabled={loading} aria-busy={loading}>
-                {loading ? 'Redirecting to payment' : 'Checkout'}
+                {loading ? 'Redirecting to payment' : demo ? 'Try the demo checkout' : 'Checkout'}
             </button>
             {error && <p id="checkout-error" role="alert" className="checkout-form__error">{error}</p>}
         </form>

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { IconGoogle } from "./icons";
+import { config } from "../../config";
 import "./auth.css";
 
 // no caption under the photo, it only sets the mood
@@ -24,8 +25,17 @@ export function AuthLayout({ title, subtitle, children, footer }) {
                         <h1 className="auth__title">{title}</h1>
                         <p className="auth__sub">{subtitle}</p>
                     </div>
-                    {children}
-                    <p className="auth__switch">{footer}</p>
+                    {config.firebaseConfigured ? (
+                        <>
+                            {children}
+                            <p className="auth__switch">{footer}</p>
+                        </>
+                    ) : (
+                        <div className="auth__demo" role="status">
+                            <p>Accounts are turned off in this demo, there is no database behind it. You can still browse the whole shop, filter products, use the cart and try the checkout.</p>
+                            <Link to="/" className="btn btn--block">Go to the shop</Link>
+                        </div>
+                    )}
                     <Link to="/" className="auth__back">Back to the shop</Link>
                 </div>
             </main>

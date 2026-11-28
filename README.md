@@ -74,9 +74,17 @@ npx netlify dev                # functions at http://localhost:8888
 
 Then set `REACT_APP_PAYMENT_API=http://localhost:8888` in `store/.env.local`. For webhooks locally use the Stripe CLI (`stripe listen --forward-to localhost:8888/.netlify/functions/webhook`). Once Firestore is connected, open `/admin-user` with your admin account to import the sample products.
 
-## Deploy for free
+## Deploy for free, with no keys
 
-1. Push the repo to GitHub and import it in Netlify. Set the base directory to `store`; `netlify.toml` already has the build command and publish folder.
+The store runs as a demo with nothing configured: no Firebase, no Stripe, no environment variables.
+
+1. Push the repo to GitHub and import it in Netlify (*Add new site > Import an existing project*).
+2. Set the **base directory** to `store` and leave every environment variable empty. `netlify.toml` has the build command and publish folder.
+3. Deploy. Catalog, filters, product pages and cart work from the bundled catalog. Accounts are switched off, and checkout shows a demo confirmation page without charging anything.
+
+## Deploy with accounts and payments (free)
+
+1. Do the steps above first.
 2. Add the variables from `store/.env.example` in Site settings, plus `OPENROUTER_API_KEY`.
 3. Deploy `server/netlify-payserver` as a second Netlify site with the variables from its `.env.example`, and set `ALLOWED_ORIGINS` to the shop's address.
 4. In the Stripe dashboard, add a webhook for `checkout.session.completed` pointing to that site's `/.netlify/functions/webhook`.

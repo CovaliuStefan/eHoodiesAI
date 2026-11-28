@@ -3,3 +3,5 @@
 .checkout-form__error { color: var(--danger); font-size: var(--text-sm); }
 .checkout-form .btn { min-height: 52px; font-size: var(--text-md); }
 .checkout-form .btn[aria-busy="true"] { gap: var(--s-3); }
+
+.checkout-form__demo { margin: 0; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--ink-2); font-size: var(--text-sm); line-height: 1.45; }

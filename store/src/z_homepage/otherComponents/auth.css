@@ -46,3 +46,6 @@
 .btn[aria-busy="true"] { position: relative; }
 .btn[aria-busy="true"]::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: status-spin .8s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .btn[aria-busy="true"]::after { animation: none; } }
+
+.auth__demo { display: grid; gap: var(--s-4); padding: var(--s-4); border-radius: var(--r-md); background: var(--surface-2); color: var(--ink-2); line-height: 1.55; }
+.auth__demo p { margin: 0; }

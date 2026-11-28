@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { handleUpdateCart } from "../../firebase/utils";
 import { resetCartArray } from "../../redux/Cart/cart.actions";
 import useOrderStatus from "../../hooks/useOrderStatus";
+import { config } from "../../config";
 import { IconCheck, IconAlert, IconSpinner } from "./icons";
 import "./pages.css";
 
@@ -20,13 +21,31 @@ function Success() {
     const [params] = useSearchParams();
     const { state, order } = useOrderStatus(params.get("session_id"));
     const cleared = useRef(false);
+    // demo mode (no payment server): checkout sends visitors here with ?demo=1
+    const demo = params.get("demo") === "1" && !config.paymentConfigured;
 
-    // the cart is emptied only after the server confirmed the payment, once
+    // the cart is emptied only after the server confirmed the payment (or in the demo), once
     useEffect(() => {
-        if (state !== "paid" || cleared.current) return;
+        if ((state !== "paid" && !demo) || cleared.current) return;
         if (currentUser) { handleUpdateCart(currentUser, "clearCart", 0); cleared.current = true; }
         else if (currentUser === null) { dispatch(resetCartArray()); cleared.current = true; }
-    }, [state, currentUser, dispatch]);
+    }, [state, demo, currentUser, dispatch]);
+
+    if (demo) {
+        return (
+            <main className="status" role="status">
+                <div className="status__icon status__icon--ok"><IconCheck /></div>
+                <h1 className="status__title">This is where your order confirmation appears</h1>
+                <p className="status__text">
+                    The shop is running as a demo, so no payment was taken and no order was saved.
+                    With a payment server connected, this page confirms the payment with Stripe before it empties your cart.
+                </p>
+                <div className="status__actions">
+                    <Link className="btn" to="/">Keep shopping</Link>
+                </div>
+            </main>
+        );
+    }
 
     if (state === "checking") {
         return (
